@@ -75,9 +75,23 @@ DEMO_AGENTS = [("claude-code@dev-laptop", "claude_code.mcp.json", "claude-code")
                ("cursor@dev-laptop", "cursor_mcp.json", "cursor")]
 
 
+def _force_rmtree(path: str) -> None:
+    """rmtree that also works on Windows when a store folder carries the read-only attribute."""
+    import stat
+
+    def clear_and_retry(func, target, _exc):
+        os.chmod(target, stat.S_IWRITE)
+        func(target)
+
+    if sys.version_info >= (3, 12):
+        shutil.rmtree(path, onexc=clear_and_retry)
+    else:  # pragma: no cover
+        shutil.rmtree(path, onerror=clear_and_retry)
+
+
 def build_demo(db: str) -> list[str]:
     if Path(db).exists():
-        shutil.rmtree(db)
+        _force_rmtree(db)
     ids = []
     with Store(db) as st:
         for ts, label, ver in DEMO_SCANS:

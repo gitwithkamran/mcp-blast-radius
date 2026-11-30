@@ -7,3 +7,4 @@ scans-graph/
 # Relate writer marker (recreated on open). The .cypherlite.lock files are part of the store
 # (a read-only open checks for them), so they ARE committed.
 .cypherlite.writer
+video_build/
