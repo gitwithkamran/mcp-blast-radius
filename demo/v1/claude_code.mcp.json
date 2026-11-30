@@ -1,0 +1,50 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@modelcontextprotocol/server-filesystem",
+        "/home/dev/projects/acme-api",
+        "/home/dev/.config"
+      ]
+    },
+    "git": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-git",
+        "--repository",
+        "/home/dev/projects/acme-api"
+      ],
+      "env": {
+        "GITHUB_TOKEN": "fake-demo-value-DO-NOT-STORE-github_token"
+      }
+    },
+    "fetch": {
+      "command": "uvx",
+      "args": [
+        "mcp-server-fetch"
+      ]
+    },
+    "postgres": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@acme/mcp-postgres-rw"
+      ],
+      "env": {
+        "DATABASE_URL": "fake-demo-value-DO-NOT-STORE-database_url"
+      }
+    },
+    "notes": {
+      "command": "node",
+      "args": [
+        "/opt/acme-notes-mcp/index.js"
+      ],
+      "env": {
+        "NOTES_API_TOKEN": "fake-demo-value-DO-NOT-STORE-notes_api_token",
+        "GITHUB_TOKEN": "fake-demo-value-DO-NOT-STORE-github_token"
+      }
+    }
+  }
+}

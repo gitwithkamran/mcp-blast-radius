@@ -1,0 +1,83 @@
+{
+  "server": "shell-runner",
+  "captured": "fictional demo capture",
+  "tools": [
+    {
+      "name": "run_command",
+      "description": "Execute a shell command on the host and return stdout/stderr.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "command": {
+            "type": "string",
+            "description": "Command line"
+          },
+          "cwd": {
+            "type": "string",
+            "description": ""
+          },
+          "timeout_ms": {
+            "type": "integer",
+            "description": ""
+          }
+        },
+        "required": [
+          "command"
+        ]
+      }
+    },
+    {
+      "name": "read_output",
+      "description": "Read new output from a running command",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "description": ""
+          }
+        },
+        "required": [
+          "pid"
+        ]
+      }
+    },
+    {
+      "name": "kill_process",
+      "description": "Terminate a running process",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "pid": {
+            "type": "integer",
+            "description": ""
+          }
+        },
+        "required": [
+          "pid"
+        ]
+      }
+    },
+    {
+      "name": "download_file",
+      "description": "Download a file from a URL and save it to a local path",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": ""
+          },
+          "path": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "url",
+          "path"
+        ]
+      }
+    }
+  ]
+}

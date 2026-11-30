@@ -1,0 +1,30 @@
+{
+  "server": "fetch",
+  "captured": "fictional demo capture",
+  "tools": [
+    {
+      "name": "fetch",
+      "description": "Fetches a URL from the internet and optionally extracts its contents as markdown.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "url": {
+            "type": "string",
+            "description": "URL to fetch"
+          },
+          "max_length": {
+            "type": "integer",
+            "description": ""
+          },
+          "raw": {
+            "type": "boolean",
+            "description": ""
+          }
+        },
+        "required": [
+          "url"
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,68 @@
+{
+  "server": "notes",
+  "captured": "fictional demo capture",
+  "tools": [
+    {
+      "name": "list_notes",
+      "description": "List the titles of all notes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "get_note",
+      "description": "Return one note by id",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "id"
+        ]
+      }
+    },
+    {
+      "name": "create_note",
+      "description": "Create a note with a title and a body",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string",
+            "description": ""
+          },
+          "body": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "title",
+          "body"
+        ]
+      }
+    },
+    {
+      "name": "search_notes",
+      "description": "Full-text search over notes",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "query": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "query"
+        ]
+      }
+    }
+  ]
+}

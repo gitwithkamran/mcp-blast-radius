@@ -1,0 +1,9 @@
+.venv/
+.tools/
+__pycache__/
+*.pyc
+.pytest_cache/
+scans-graph/
+# Relate process lock files (recreated on open)
+.cypherlite.lock
+.cypherlite.writer

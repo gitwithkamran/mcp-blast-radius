@@ -1,0 +1,47 @@
+{
+  "server": "postgres",
+  "captured": "fictional demo capture",
+  "tools": [
+    {
+      "name": "query",
+      "description": "Run a read-only SQL query",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    },
+    {
+      "name": "list_tables",
+      "description": "List tables in the public schema",
+      "inputSchema": {
+        "type": "object",
+        "properties": {},
+        "required": []
+      }
+    },
+    {
+      "name": "execute",
+      "description": "Execute any SQL statement (INSERT, UPDATE, DELETE, DDL) against the database",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "sql": {
+            "type": "string",
+            "description": ""
+          }
+        },
+        "required": [
+          "sql"
+        ]
+      }
+    }
+  ]
+}
