@@ -355,7 +355,7 @@ Checked in the tool name, description and every string in the input schema.
 
 ## Tests
 
-`python -m pytest` — 53 tests: classification rules, injection findings, config parsing
+`python -m pytest` — 54 tests: classification rules, injection findings, config parsing
 and redaction, demo ingest counts, the expected answer of each of the 6 queries, the
 no-secret-values guarantee, a live scan of a real stdio MCP server (spawned with the
 official SDK), a read-only open of the committed store from a clean git checkout, and a
@@ -363,7 +363,7 @@ query through Relate's MCP server (skipped if the `relate` binary is absent).
 
 ```text
 .....................................................                    [100%]
-53 passed in 2.64s
+54 passed in 2.64s
 ```
 
 ## Limitations
