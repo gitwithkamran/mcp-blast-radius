@@ -49,3 +49,23 @@ def test_arbitrary_secrets_never_reach_the_graph(tmp_path):
         assert s not in in_memory, s
         assert s not in stored, s
     assert "GITHUB_TOKEN" in stored and "Authorization" in stored
+
+
+def test_committed_store_opens_read_only_from_a_clean_checkout(tmp_path):
+    """Judges query demo-graph/ straight from git: copy ONLY tracked files and open read-only."""
+    import shutil
+    import subprocess
+
+    import pytest
+    try:
+        files = subprocess.run(["git", "ls-files", "demo-graph"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split()
+    except (OSError, subprocess.CalledProcessError):
+        pytest.skip("not a git checkout")
+    if not files:
+        pytest.skip("demo-graph not committed yet")
+    for f in files:
+        dst = tmp_path / f
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(ROOT / f, dst)
+    with Store(str(tmp_path / "demo-graph"), read_only=True) as st:
+        assert st.run("MATCH (s:Scan) RETURN count(s) AS n")[0]["n"] == 2

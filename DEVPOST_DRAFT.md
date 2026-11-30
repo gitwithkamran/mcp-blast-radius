@@ -52,7 +52,7 @@ are shared between servers.
 * **Relate MCP server** (`relate` CLI 1.4.0 binary from the official GitHub release):
   `serve --database demo-graph --mcp stdio --read-only` exposes `get_schema` and `read_cypher`.
 * **MCP Python SDK** 2.3.0: stdio client for live `tools/list`, and a tiny test server.
-* **pytest**: 52 tests (rules, findings, config redaction, ingest, the expected rows of all six
+* **pytest**: 53 tests (rules, findings, config redaction, ingest, the expected rows of all six
   queries, a no-secret-values test over every byte of the store, a live stdio scan, and a query
   through Relate's MCP server).
 

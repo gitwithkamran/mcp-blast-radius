@@ -4,6 +4,6 @@ __pycache__/
 *.pyc
 .pytest_cache/
 scans-graph/
-# Relate process lock files (recreated on open)
-.cypherlite.lock
+# Relate writer marker (recreated on open). The .cypherlite.lock files are part of the store
+# (a read-only open checks for them), so they ARE committed.
 .cypherlite.writer

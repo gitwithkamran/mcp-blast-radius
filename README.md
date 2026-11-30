@@ -355,15 +355,15 @@ Checked in the tool name, description and every string in the input schema.
 
 ## Tests
 
-`python -m pytest` — 52 tests: classification rules, injection findings, config parsing
+`python -m pytest` — 53 tests: classification rules, injection findings, config parsing
 and redaction, demo ingest counts, the expected answer of each of the 6 queries, the
 no-secret-values guarantee, a live scan of a real stdio MCP server (spawned with the
-official SDK), and a query through Relate's MCP server (skipped if the `relate` binary
-is absent).
+official SDK), a read-only open of the committed store from a clean git checkout, and a
+query through Relate's MCP server (skipped if the `relate` binary is absent).
 
 ```text
-....................................................                     [100%]
-52 passed in 2.29s
+.....................................................                    [100%]
+53 passed in 2.64s
 ```
 
 ## Limitations
@@ -385,7 +385,7 @@ is absent).
 ## Prior work reused (disclosed)
 
 The hackathon requires new work started after 11 Nov 2026 and disclosure of reused code.
-Everything in this repo was written for this project between 29 Nov and 30 Nov 2026, except:
+Everything in this repo was written for this project on 30 Nov 2026, except:
 
 * `blastradius/findings.py` adapts the injection phrase list, the invisible-Unicode regex and the
   HTML-comment check from our own `mcp_audit.py` (PROJECT_MILLION / AI_CAPABILITY_FACTORY
