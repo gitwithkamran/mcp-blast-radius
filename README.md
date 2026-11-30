@@ -273,6 +273,19 @@ graph LR
 * Uniqueness constraints and an index are created on first ingest; Relate writes them to
   `demo-graph/.relate/schema/schema.cypher`.
 
+## How it uses Relate
+
+**Mode: directory store.** `relate.connect("demo-graph")` opens a persistent directory store at
+[`demo-graph/`](demo-graph/) (JSON snapshot `graph.json`, write-ahead log in `wal/`, schema in
+`.relate/schema/`). The committed store is the real output of `python -m blastradius demo`, so
+judges can inspect or query it without running anything.
+
+**Why this mode:** the whole point is comparing scans over time (what changed after a server
+update), so the graph must outlive the process. A directory store keeps every scan, is easy to
+inspect and diff in git, and is the same store that `relate serve --mcp stdio --read-only` exposes
+to an agent. In-memory would lose the history; a single file would be harder to review in a pull
+request.
+
 ## How Relate's relationships do the work
 
 * **Variable-length traversal** — query (1) is one pattern,
