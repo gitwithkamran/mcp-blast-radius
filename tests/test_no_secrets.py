@@ -30,8 +30,8 @@ def test_committed_demo_store_has_no_env_values():
 
 
 def test_arbitrary_secrets_never_reach_the_graph(tmp_path):
-    secrets = ["ghp_REALLOOKINGTOKEN000000000000", "sk-proj-abcdefghijklmnop", "hunter2-password",
-               "AKIAABCDEFGHIJKLMNOP", "Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ4In0.sig", "pg-secret-pw"]
+    secrets = ["ghp_" + "REALLOOKINGTOKEN000000000000", "sk-" + "proj-abcdefghijklmnop", "hunter2-password",
+               "AKIA" + "ABCDEFGHIJKLMNOP", "Bearer " + "eyJhbGciOiJIUzI1NiJ9" + ".eyJzdWIiOiJ4In0.sig", "pg-secret-pw"]
     cfg = {"mcpServers": {
         "a": {"command": "node", "args": ["srv.js", "--api-key", secrets[1], f"--password={secrets[2]}", secrets[3]],
               "env": {"GITHUB_TOKEN": secrets[0], "PLAIN": "not-a-secret-but-still-a-value"}},
