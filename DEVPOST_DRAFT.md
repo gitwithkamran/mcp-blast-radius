@@ -1,6 +1,6 @@
 # Devpost draft — MCP Blast Radius
 
-> DRAFT for the owner to review. Not submitted. Repo URL, video URL and screenshots still to add.
+> DRAFT for the owner to review. Not submitted. Video URL added; repo URL valid once the repo is created.
 
 ## Title
 MCP Blast Radius
@@ -114,5 +114,5 @@ python -m blastradius ask      # needs the relate CLI (see README)
 ```
 
 ## Links (to fill)
-* GitHub repo: (not created yet, needs owner approval)
-* Video: (to record)
+* GitHub repo: https://github.com/gitwithkamran/mcp-blast-radius (to create: see PUBLISH_STEPS.md)
+* Video (1:47, unlisted on YouTube): https://youtu.be/tOqOxPfHRMQ
